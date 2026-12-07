@@ -104,3 +104,72 @@ nav a {
   font-size: 15px;
   line-height: 1.5;
 }
+html {
+  scroll-behavior: smooth;
+}
+
+.card {
+  cursor: pointer;
+}
+
+.card-more {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #38bdf8;
+}
+
+/* تنسيق النافذة المنبثقة */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #111827;
+  border: 1px solid #38bdf8;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 24px;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.modal-content h2 {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  color: #cbd5e1;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+  background-color: #0b0f19;
+  color: #ffffff;
+}

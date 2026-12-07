@@ -10,32 +10,46 @@
   <header>
     <div class="logo">NovaTech</div>
     <nav>
-      <a href="#">Home</a>
-      <a href="#">Features</a>
-      <a href="#">About</a>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#" id="about-link">About</a>
     </nav>
   </header>
 
-  <main class="hero">
+  <main id="home" class="hero">
     <h1>Next Frontier of Digital Innovation</h1>
     <p>NovaTech builds smart, scalable digital solutions to power your workflow and accelerate modern businesses.</p>
-    <button class="btn">Get Started</button>
+    <button class="btn" id="start-btn">Get Started</button>
   </main>
 
-  <section class="features">
-    <div class="card">
+  <section id="features" class="features">
+    <div class="card" data-info="Our servers respond in under 50ms globally with 99.9% uptime.">
       <h3>⚡ Fast Performance</h3>
       <p>Optimized cloud infrastructure built for lightning-fast speed and reliability.</p>
+      <span class="card-more">اضغط للمزيد ←</span>
     </div>
-    <div class="card">
+    <div class="card" data-info="Protected by AES-256 encryption and continuous 24/7 security monitoring.">
       <h3>🔒 Enterprise Security</h3>
       <p>End-to-end encryption keeping your business data safe around the clock.</p>
+      <span class="card-more">اضغط للمزيد ←</span>
     </div>
-    <div class="card">
+    <div class="card" data-info="Automate repetitive tasks and generate smart insights using our AI engine.">
       <h3>🤖 AI Integration</h3>
       <p>Smart automation tools that adapt to your team's daily workflow.</p>
+      <span class="card-more">اضغط للمزيد ←</span>
     </div>
   </section>
+
+  <!-- نافذة تفاعلية منبثقة -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span id="close-modal" class="close">&times;</span>
+      <h2 id="modal-title">ابدأ رحلتك مع NovaTech</h2>
+      <p id="modal-desc">أدخل بريدك الإلكتروني وسنتواصل معك فوراً لتفعيل حسابك.</p>
+      <input type="email" id="user-email" placeholder="example@email.com">
+      <button class="btn" id="submit-email">إرسال الآن</button>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
