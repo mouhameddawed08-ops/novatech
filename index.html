@@ -1,56 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaTech</title>
+  <title>NovaStore - متجر الإكسسوارات</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <div class="logo">NovaTech</div>
+    <div class="logo">NovaStore</div>
     <nav>
-      <a href="#home">Home</a>
-      <a href="#features">Features</a>
-      <a href="#" id="about-link">About</a>
+      <a href="#home">الرئيسية</a>
+      <a href="#products">المنتجات</a>
+      <a href="#" id="about-link">عن المتجر</a>
     </nav>
   </header>
 
   <main id="home" class="hero">
-    <h1>Next Frontier of Digital Innovation</h1>
-    <p>NovaTech builds smart, scalable digital solutions to power your workflow and accelerate modern businesses.</p>
-    <button class="btn" id="start-btn">Get Started</button>
+    <h1>أفضل الإكسسوارات الذكية في تونس</h1>
+    <p>اطلب الآن بأفضل الأسعار مع خدمة التوصيل السريع لجميع الولايات والدفع نقداً عند الاستلام.</p>
+    <a href="#products" class="btn">تصفح المنتجات الآن</a>
   </main>
 
-  <section id="features" class="features">
-    <div class="card" data-info="Our servers respond in under 50ms globally with 99.9% uptime.">
-      <h3>⚡ Fast Performance</h3>
-      <p>Optimized cloud infrastructure built for lightning-fast speed and reliability.</p>
-      <span class="card-more">اضغط للمزيد ←</span>
+  <section id="products" class="features">
+    <div class="card" data-product="ساعة ذكية رياضية مقاومة للماء - 65 TND">
+      <h3>⌚ ساعة ذكية رياضية</h3>
+      <p>شاشة عالية الدقة، مقاومة للماء، وبطارية تدوم حتى 7 أيام متواصلة.</p>
+      <div class="price">65 TND</div>
+      <button class="btn order-btn">اطلب الآن</button>
     </div>
-    <div class="card" data-info="Protected by AES-256 encryption and continuous 24/7 security monitoring.">
-      <h3>🔒 Enterprise Security</h3>
-      <p>End-to-end encryption keeping your business data safe around the clock.</p>
-      <span class="card-more">اضغط للمزيد ←</span>
+
+    <div class="card" data-product="سماعات بلوتوث لاسلكية Pro - 45 TND">
+      <h3>🎧 سماعات لاسلكية Pro</h3>
+      <p>صوت نقي وعزل للضوضاء مع علبة شحن سريعة مثالية للرياضة والعمل.</p>
+      <div class="price">45 TND</div>
+      <button class="btn order-btn">اطلب الآن</button>
     </div>
-    <div class="card" data-info="Automate repetitive tasks and generate smart insights using our AI engine.">
-      <h3>🤖 AI Integration</h3>
-      <p>Smart automation tools that adapt to your team's daily workflow.</p>
-      <span class="card-more">اضغط للمزيد ←</span>
+
+    <div class="card" data-product="حقيبة ظهر تكتيكية وعملية - 55 TND">
+      <h3>🎒 حقيبة ظهر عملية</h3>
+      <p>تصميم متين ومقاوم للماء بمساحات واسعة تناسب التنقل اليومي والرياضة.</p>
+      <div class="price">55 TND</div>
+      <button class="btn order-btn">اطلب الآن</button>
     </div>
   </section>
 
-  <!-- نافذة تفاعلية مربوطة بالبريد -->
+  <!-- نافذة إتمام الطلب المربوطة ببريدك -->
   <div id="modal" class="modal">
     <div class="modal-content">
       <span id="close-modal" class="close">&times;</span>
-      <h2 id="modal-title">ابدأ رحلتك مع NovaTech</h2>
-      <p id="modal-desc">أدخل بريدك الإلكتروني وسنتواصل معك فوراً.</p>
+      <h2 id="modal-title">إتمام الطلب</h2>
+      <p id="modal-desc">أدخل معلوماتك وسنتصل بك لتأكيد الطلبية.</p>
       
-      <form action="https://api.web3forms.com/submit" method="POST" id="contact-form">
+      <form action="https://web3forms.com" method="POST" id="contact-form">
         <input type="hidden" name="access_key" value="f2d591ae-8e2f-4c82-8c9c-996e4fbfa601">
-        <input type="email" name="email" id="user-email" placeholder="example@email.com" required>
-        <button type="submit" class="btn" id="submit-email">إرسال الآن</button>
+        <input type="hidden" name="المنتج_المطلوب" id="selected-product" value="">
+        
+        <input type="text" name="الاسم_الكامل" placeholder="الاسم واللقب" required>
+        <input type="tel" name="رقم_الهاتف" placeholder="رقم الهاتف (مثال: 20123456)" required>
+        <input type="text" name="الولاية_والعنوان" placeholder="الولاية والعنوان بالتفصيل" required>
+        
+        <button type="submit" class="btn" style="width: 100%;">تأكيد الطلب (الدفع عند الاستلام)</button>
       </form>
     </div>
   </div>

@@ -2,38 +2,31 @@ const modal = document.getElementById('modal');
 const modalTitle = document.getElementById('modal-title');
 const modalDesc = document.getElementById('modal-desc');
 const contactForm = document.getElementById('contact-form');
+const productInput = document.getElementById('selected-product');
 const closeBtn = document.getElementById('close-modal');
 
-// 1. تفعيل زر Get Started
-document.getElementById('start-btn').addEventListener('click', () => {
-  modalTitle.textContent = 'ابدأ رحلتك مع NovaTech 🚀';
-  modalDesc.textContent = 'أدخل بريدك الإلكتروني وسنرسل لك دعوة الوصول المبكر.';
-  contactForm.style.display = 'block';
-  modal.style.display = 'flex';
-});
-
-// 2. تفعيل رابط About في القائمة العلوية
-document.getElementById('about-link').addEventListener('click', (e) => {
-  e.preventDefault();
-  modalTitle.textContent = 'عن شركة NovaTech';
-  modalDesc.textContent = 'نحن شركة تقنية ناشئة متخصصة في بناء الحلول السحابية وأدوات الذكاء الاصطناعي لتسريع نمو الأعمال الحديثة.';
-  contactForm.style.display = 'none';
-  modal.style.display = 'flex';
-});
-
-// 3. تفعيل الضغط على البطاقات الثلاث
+// 1. تفعيل أزرار "اطلب الآن" في بطاقات المنتجات
 document.querySelectorAll('.card').forEach(card => {
   card.addEventListener('click', () => {
-    const title = card.querySelector('h3').textContent;
-    const extraInfo = card.getAttribute('data-info');
-    modalTitle.textContent = title;
-    modalDesc.textContent = extraInfo;
-    contactForm.style.display = 'none';
+    const productInfo = card.getAttribute('data-product');
+    modalTitle.textContent = 'طلب منتج جديد 🛒';
+    modalDesc.textContent = productInfo;
+    productInput.value = productInfo;
+    contactForm.style.display = 'block';
     modal.style.display = 'flex';
   });
 });
 
-// 4. إغلاق النافذة المنبثقة
+// 2. تفعيل رابط "عن المتجر"
+document.getElementById('about-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  modalTitle.textContent = 'عن متجر NovaStore';
+  modalDesc.textContent = 'نوفر لك أفضل المنتجات المختارة بعناية مع خدمة التوصيل السريع لكافة ولايات الجمهورية التونسية والدفع عند الاستلام.';
+  contactForm.style.display = 'none';
+  modal.style.display = 'flex';
+});
+
+// 3. إغلاق النافذة المنبثقة
 closeBtn.addEventListener('click', () => {
   modal.style.display = 'none';
 });
