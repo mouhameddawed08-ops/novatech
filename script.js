@@ -2,6 +2,11 @@
 // NOVATECH - إدارة المتجر والمنتجات
 // =====================================
 
+// Supabase connection
+const supabaseClient = window.supabase.createClient(
+  "https://eahttfmxqzwdaxmhcqpx.supabase.co",
+  "sb_publishable_60K4hhmDpgENu_iEa0tQyA_XlxLWKfQ"
+);
 const defaultProducts = [
     {
         id: "watch-1",
@@ -284,15 +289,64 @@ function openModal(modal) {
 function closeModal(modal) {
     modal.classList.remove("show");
 }
+document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
 
+    const email = document.getElementById("admin-email").value;
+    const password = document.getElementById("admin-password").value;
+    const message = document.getElementById("admin-login-message");
+
+    message.textContent = "جارٍ تسجيل الدخول...";
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        message.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+        return;
+    }
+
+    const { data: isAdmin, error: adminError } =
+        await supabaseClient.rpc("is_admin");
+
+    if (adminError || !isAdmin) {
+        await supabaseClient.auth.signOut();
+        message.textContent = "هذا الحساب ليس لديه صلاحية المشرف.";
+        return;
+    }
+
+    message.textContent = "تم تسجيل الدخول بنجاح.";
+
+    document.getElementById("admin-login-modal").classList.remove("show");
+
+    renderAdminProducts();
+    openModal(adminModal);
+});
 document.getElementById("cart-open").addEventListener("click", () => {
     renderCart();
     openModal(cartModal);
 });
 
-document.getElementById("admin-open").addEventListener("click", () => {
+document.getElementById("admin-open").addEventListener("click", async () => {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+
+    if (!session) {
+        openModal(document.getElementById("admin-login-modal"));
+        return;
+    }
+
+    const { data: isAdmin, error } = await supabaseClient.rpc("is_admin");
+
+    if (error || !isAdmin) {
+        alert("ليس لديك صلاحية المشرف");
+        return;
+    }
+
     renderAdminProducts();
     openModal(adminModal);
+});
 });
 
 document.querySelectorAll("[data-close]").forEach(button => {

@@ -195,9 +195,35 @@
                 إرسال الطلب
             </button>
         </form>
-    </div>
+    </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+ 
+</div>
+<!-- Admin Login Modal -->
+<div class="modal" id="admin-login-modal">
+  <div class="modal-content">
+    <h2>تسجيل دخول المشرف</h2>
+
+    <form id="admin-login-form">
+      <input
+        type="email"
+        id="admin-email"
+        placeholder="البريد الإلكتروني"
+        required
+      >
+
+      <input
+        type="password"
+        id="admin-password"
+        placeholder="كلمة المرور"
+        required
+      >
+
+      <button type="submit">تسجيل الدخول</button>
+      <p id="admin-login-message"></p>
+    </form>
+  </div>
 </div>
 
-<script src="script.js"></script>
 </body>
 </html>
