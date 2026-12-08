@@ -347,7 +347,6 @@ document.getElementById("admin-open").addEventListener("click", async () => {
     renderAdminProducts();
     openModal(adminModal);
 });
-});
 
 document.querySelectorAll("[data-close]").forEach(button => {
     button.addEventListener("click", () => {
