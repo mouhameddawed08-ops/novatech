@@ -3,12 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaStore - متجر الإكسسوارات</title>
+
+  <title>NovaTech | التكنولوجيا بأسلوب جديد</title>
+  <meta name="description" content="اكتشف أفضل الإكسسوارات الذكية في تونس بأسعار مناسبة وتوصيل لجميع الولايات.">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header>
-    <div class="logo">NovaStore</div>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="#home" class="logo">NOVA<span>TECH</span></a>
+
     <nav>
       <a href="#home">الرئيسية</a>
       <a href="#products">المنتجات</a>
@@ -16,58 +23,235 @@
     </nav>
   </header>
 
+  <!-- Hero -->
   <main id="home" class="hero">
-    <h1>أفضل الإكسسوارات الذكية في تونس</h1>
-    <p>اطلب الآن بأفضل الأسعار مع خدمة التوصيل السريع لجميع الولايات والدفع نقداً عند الاستلام.</p>
-    <a href="#products" class="btn">تصفح المنتجات الآن</a>
+
+    <div class="hero-content">
+
+      <span class="hero-tag">WELCOME TO NOVATECH</span>
+
+      <h1>
+        اكتشف التكنولوجيا
+        <span>بأسلوب جديد</span>
+      </h1>
+
+      <p>
+        اكتشف مجموعة من الإكسسوارات الذكية والمنتجات العصرية
+        بأسعار مناسبة مع توصيل سريع لجميع ولايات تونس.
+      </p>
+
+      <a href="#products" class="btn hero-btn">
+        اكتشف منتجاتنا
+        <span>←</span>
+      </a>
+
+      <div class="hero-info">
+        <div>
+          <strong>24/7</strong>
+          <small>استقبال الطلبات</small>
+        </div>
+
+        <div>
+          <strong>100%</strong>
+          <small>الدفع عند الاستلام</small>
+        </div>
+
+        <div>
+          <strong>TN</strong>
+          <small>توصيل في تونس</small>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hero-decoration">
+      <div class="tech-circle">
+        <span>✦</span>
+        <div class="circle-text">NOVA TECH</div>
+      </div>
+    </div>
+
   </main>
 
- <section id="products" class="features">
-    <div class="card" data-product="ساعة ذكية رياضية مقاومة للماء - 65 TND">
-      <img src="1.webp" alt="ساعة ذكية" class="product-img">
-      <h3>⌚ ساعة ذكية رياضية</h3>
-      <p>شاشة عالية الدقة، مقاومة للماء، وبطارية تدوم حتى 7 أيام متواصلة.</p>
-      <div class="price">65 TND</div>
-      <button class="btn order-btn">اطلب الآن</button>
+  <!-- Products -->
+  <section id="products" class="products-section">
+
+    <div class="section-heading">
+      <span>OUR COLLECTION</span>
+      <h2>اكتشف منتجاتنا</h2>
+      <p>منتجات مختارة لتجعل حياتك أكثر ذكاءً.</p>
     </div>
 
-    <div class="card" data-product="سماعات بلوتوث لاسلكية Pro - 45 TND">
-      <img src="2.jpg" alt="سماعات لاسلكية" class="product-img">
-      <h3>🎧 سماعات لاسلكية Pro</h3>
-      <p>صوت نقي وعزل للضوضاء مع علبة شحن سريعة مثالية للرياضة والعمل.</p>
-      <div class="price">45 TND</div>
-      <button class="btn order-btn">اطلب الآن</button>
+    <div class="features">
+
+      <div class="card" data-product="ساعة ذكية رياضية مقاومة للماء - 65 TND">
+
+        <div class="product-image">
+          <img src="1.webp" alt="ساعة ذكية رياضية" class="product-img">
+          <span class="product-tag">SMART</span>
+        </div>
+
+        <div class="product-details">
+          <span class="product-category">SMART WATCH</span>
+
+          <h3>⌚ ساعة ذكية رياضية</h3>
+
+          <p>
+            شاشة عالية الدقة، مقاومة للماء،
+            وبطارية تدوم حتى 7 أيام متواصلة.
+          </p>
+
+          <div class="product-footer">
+            <div class="price">65 <small>TND</small></div>
+            <button type="button" class="btn order-btn">اطلب الآن</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card" data-product="سماعات بلوتوث لاسلكية Pro - 45 TND">
+
+        <div class="product-image">
+          <img src="2.jpg" alt="سماعات لاسلكية" class="product-img">
+          <span class="product-tag">AUDIO</span>
+        </div>
+
+        <div class="product-details">
+          <span class="product-category">WIRELESS AUDIO</span>
+
+          <h3>🎧 سماعات لاسلكية Pro</h3>
+
+          <p>
+            صوت نقي وعزل للضوضاء مع علبة شحن سريعة،
+            مثالية للرياضة والعمل.
+          </p>
+
+          <div class="product-footer">
+            <div class="price">45 <small>TND</small></div>
+            <button type="button" class="btn order-btn">اطلب الآن</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card" data-product="حقيبة ظهر تكتيكية وعملية - 55 TND">
+
+        <div class="product-image">
+          <img src="3.jpg" alt="حقيبة ظهر عملية" class="product-img">
+          <span class="product-tag">STYLE</span>
+        </div>
+
+        <div class="product-details">
+          <span class="product-category">ACCESSORIES</span>
+
+          <h3>🎒 حقيبة ظهر عملية</h3>
+
+          <p>
+            تصميم متين ومقاوم للماء بمساحات واسعة
+            تناسب التنقل اليومي والرياضة.
+          </p>
+
+          <div class="product-footer">
+            <div class="price">55 <small>TND</small></div>
+            <button type="button" class="btn order-btn">اطلب الآن</button>
+          </div>
+        </div>
+
+      </div>
+
     </div>
 
-    <div class="card" data-product="حقيبة ظهر تكتيكية وعملية - 55 TND">
-      <img src="3.jpg" alt="حقيبة ظهر" class="product-img">
-      <h3>🎒 حقيبة ظهر عملية</h3>
-      <p>تصميم متين ومقاوم للماء بمساحات واسعة تناسب التنقل اليومي والرياضة.</p>
-      <div class="price">55 TND</div>
-      <button class="btn order-btn">اطلب الآن</button>
-    </div>
   </section>
 
-  <!-- نافذة إتمام الطلب المربوطة ببريدك -->
-  <div id="modal" class="modal">
-    <div class="modal-content">
-      <span id="close-modal" class="close">&times;</span>
-      <h2 id="modal-title">إتمام الطلب</h2>
-      <p id="modal-desc">أدخل معلوماتك وسنتصل بك لتأكيد الطلبية.</p>
-      
-      <form action="https://api.web3forms.com/submit" method="POST" id="contact-form">
-        <input type="hidden" name="access_key" value="f2d591ae-8e2f-4c82-8c9c-996e4fbfa601">
-        <input type="hidden" name="المنتج_المطلوب" id="selected-product" value="">
-        
-        <input type="text" name="الاسم_الكامل" placeholder="الاسم واللقب" required>
-        <input type="tel" name="رقم_الهاتف" placeholder="رقم الهاتف (مثال: 20123456)" required>
-        <input type="text" name="الولاية_والعنوان" placeholder="الولاية والعنوان بالتفصيل" required>
-        
-        <button type="submit" class="btn" style="width: 100%;">تأكيد الطلب (الدفع عند الاستلام)</button>
-      </form>
+  <!-- Advantages -->
+  <section class="advantages">
+
+    <div class="advantage">
+      <span>🚚</span>
+      <h3>توصيل سريع</h3>
+      <p>إلى جميع ولايات الجمهورية التونسية.</p>
     </div>
+
+    <div class="advantage">
+      <span>💳</span>
+      <h3>الدفع عند الاستلام</h3>
+      <p>ادفع عند وصول طلبك إليك.</p>
+    </div>
+
+    <div class="advantage">
+      <span>📞</span>
+      <h3>تأكيد الطلب</h3>
+      <p>نتصل بك لتأكيد معلومات الطلبية.</p>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a href="#home" class="logo">NOVA<span>TECH</span></a>
+    <p>التكنولوجيا بأسلوب جديد.</p>
+    <small>© 2026 NovaTech. جميع الحقوق محفوظة.</small>
+  </footer>
+
+  <!-- Order Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+      <button type="button" id="close-modal" class="close" aria-label="إغلاق النافذة">
+        &times;
+      </button>
+
+      <div class="modal-icon">🛒</div>
+
+      <h2 id="modal-title">إتمام الطلب</h2>
+
+      <p id="modal-desc">
+        أدخل معلوماتك وسنتصل بك لتأكيد الطلبية.
+      </p>
+
+      <form action="https://api.web3forms.com/submit" method="POST" id="contact-form">
+
+        <input type="hidden" name="access_key" value="f2d591ae-8e2f-4c82-8c9c-996e4fbfa601">
+
+        <input type="hidden" name="المنتج_المطلوب" id="selected-product" value="">
+
+        <input
+          type="text"
+          name="الاسم_الكامل"
+          placeholder="الاسم واللقب"
+          autocomplete="name"
+          required
+        >
+
+        <input
+          type="tel"
+          name="رقم_الهاتف"
+          placeholder="رقم الهاتف (مثال: 20123456)"
+          autocomplete="tel"
+          inputmode="tel"
+          required
+        >
+
+        <input
+          type="text"
+          name="الولاية_والعنوان"
+          placeholder="الولاية والعنوان بالتفصيل"
+          autocomplete="street-address"
+          required
+        >
+
+        <button type="submit" class="btn submit-btn">
+          تأكيد الطلب — الدفع عند الاستلام
+        </button>
+
+      </form>
+
+    </div>
+
   </div>
 
   <script src="script.js"></script>
+
 </body>
 </html>
