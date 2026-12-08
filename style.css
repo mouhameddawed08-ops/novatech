@@ -1,6 +1,6 @@
-/* =================================
-   NOVATECH - MODERN STORE DESIGN
-================================= */
+/* =====================================
+   NOVATECH - COMPLETE STORE DESIGN
+===================================== */
 
 :root {
   --background: #080d18;
@@ -42,6 +42,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 15px;
   background: rgba(8, 13, 24, 0.95);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -56,6 +57,7 @@ body {
   font-weight: 900;
   letter-spacing: 1px;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -78,6 +80,59 @@ nav a {
 
 nav a:hover {
   color: var(--primary-light);
+}
+
+/* CART HEADER BUTTON */
+
+.cart-button {
+  background: rgba(37, 99, 235, 0.15);
+  color: var(--primary-light);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+.cart-button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+#cart-count {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: #080d18;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* BUTTONS */
+
+.btn {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: white;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
 }
 
 /* HERO */
@@ -133,23 +188,6 @@ nav a:hover {
   max-width: 540px;
   margin-bottom: 30px;
   line-height: 1.9;
-}
-
-.btn {
-  background: linear-gradient(135deg, #2563eb, #38bdf8);
-  color: white;
-  padding: 13px 25px;
-  border: none;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
 }
 
 .hero-btn {
@@ -282,7 +320,7 @@ nav a:hover {
   margin: auto;
 }
 
-/* PRODUCT CARD */
+/* PRODUCT CARDS */
 
 .card {
   background: var(--surface);
@@ -383,8 +421,8 @@ nav a:hover {
   color: var(--muted);
 }
 
-.order-btn {
-  padding: 11px 19px;
+.add-to-cart-btn {
+  padding: 11px 15px;
   font-size: 13px;
 }
 
@@ -450,7 +488,7 @@ nav a:hover {
   font-size: 12px;
 }
 
-/* MODAL */
+/* MODALS */
 
 .modal {
   display: none;
@@ -485,6 +523,7 @@ nav a:hover {
     opacity: 0;
     transform: translateY(15px) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -553,9 +592,105 @@ nav a:hover {
   padding: 15px;
 }
 
-/* RESPONSIVE TABLET */
+/* SHOPPING CART */
+
+.cart-content {
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: right;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  background: #080d18;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-info strong {
+  display: block;
+  color: white;
+  font-size: 14px;
+}
+
+.cart-item-info small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cart-controls button {
+  width: 29px;
+  height: 29px;
+  border: none;
+  border-radius: 7px;
+  background: #1e293b;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.cart-controls button:hover {
+  background: var(--primary);
+}
+
+.cart-controls .remove-item {
+  color: #f87171;
+  font-size: 14px;
+}
+
+.cart-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0;
+  padding: 17px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
+.cart-summary strong {
+  color: var(--success);
+  font-size: 23px;
+}
+
+.cart-empty {
+  padding: 25px 10px;
+  color: var(--muted);
+  text-align: center;
+  background: #080d18;
+  border-radius: 10px;
+}
+
+/* TABLET */
 
 @media (max-width: 900px) {
+
   .hero {
     padding: 70px 6%;
   }
@@ -571,15 +706,17 @@ nav a:hover {
   .advantages {
     grid-template-columns: repeat(2, 1fr);
   }
+
 }
 
-/* RESPONSIVE MOBILE */
+/* MOBILE */
 
 @media (max-width: 600px) {
 
   .header {
     padding: 15px 5%;
     min-height: 70px;
+    flex-wrap: wrap;
   }
 
   .logo {
@@ -591,6 +728,11 @@ nav a:hover {
   }
 
   nav a {
+    font-size: 12px;
+  }
+
+  .cart-button {
+    padding: 8px 10px;
     font-size: 12px;
   }
 
@@ -652,6 +794,10 @@ nav a:hover {
     height: 230px;
   }
 
+  .product-footer {
+    flex-wrap: wrap;
+  }
+
   .advantages {
     grid-template-columns: 1fr;
     padding: 45px 7%;
@@ -660,11 +806,17 @@ nav a:hover {
   .modal-content {
     padding: 32px 20px;
   }
+
+  .cart-item {
+    flex-wrap: wrap;
+  }
+
 }
 
 /* SMALL PHONES */
 
 @media (max-width: 360px) {
+
   .header {
     padding: 12px 4%;
   }
@@ -685,9 +837,6 @@ nav a:hover {
     font-size: 30px;
   }
 
-  .product-footer {
-    flex-wrap: wrap;
-  }
 }
 
 /* ACCESSIBILITY */

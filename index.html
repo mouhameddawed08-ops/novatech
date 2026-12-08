@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>NovaTech | التكنولوجيا بأسلوب جديد</title>
+
   <meta name="description" content="اكتشف أفضل الإكسسوارات الذكية في تونس بأسعار مناسبة وتوصيل لجميع الولايات.">
 
   <link rel="stylesheet" href="style.css">
@@ -12,18 +14,28 @@
 
 <body>
 
-  <!-- Header -->
+  <!-- HEADER -->
   <header class="header">
-    <a href="#home" class="logo">NOVA<span>TECH</span></a>
+
+    <a href="#home" class="logo">
+      NOVA<span>TECH</span>
+    </a>
 
     <nav>
       <a href="#home">الرئيسية</a>
       <a href="#products">المنتجات</a>
       <a href="#" id="about-link">عن المتجر</a>
     </nav>
+
+    <button type="button" class="cart-button" id="open-cart">
+      🛒 السلة
+      <span id="cart-count">0</span>
+    </button>
+
   </header>
 
-  <!-- Hero -->
+
+  <!-- HERO -->
   <main id="home" class="hero">
 
     <div class="hero-content">
@@ -46,6 +58,7 @@
       </a>
 
       <div class="hero-info">
+
         <div>
           <strong>24/7</strong>
           <small>استقبال الطلبات</small>
@@ -60,38 +73,56 @@
           <strong>TN</strong>
           <small>توصيل في تونس</small>
         </div>
+
       </div>
 
     </div>
 
     <div class="hero-decoration">
+
       <div class="tech-circle">
         <span>✦</span>
         <div class="circle-text">NOVA TECH</div>
       </div>
+
     </div>
 
   </main>
 
-  <!-- Products -->
+
+  <!-- PRODUCTS -->
   <section id="products" class="products-section">
 
     <div class="section-heading">
+
       <span>OUR COLLECTION</span>
+
       <h2>اكتشف منتجاتنا</h2>
+
       <p>منتجات مختارة لتجعل حياتك أكثر ذكاءً.</p>
+
     </div>
+
 
     <div class="features">
 
-      <div class="card" data-product="ساعة ذكية رياضية مقاومة للماء - 65 TND">
+      <!-- PRODUCT 1 -->
+      <div class="card"
+           data-product="ساعة ذكية رياضية مقاومة للماء"
+           data-price="65">
 
         <div class="product-image">
-          <img src="1.webp" alt="ساعة ذكية رياضية" class="product-img">
+
+          <img src="1.webp"
+               alt="ساعة ذكية رياضية"
+               class="product-img">
+
           <span class="product-tag">SMART</span>
+
         </div>
 
         <div class="product-details">
+
           <span class="product-category">SMART WATCH</span>
 
           <h3>⌚ ساعة ذكية رياضية</h3>
@@ -102,21 +133,39 @@
           </p>
 
           <div class="product-footer">
-            <div class="price">65 <small>TND</small></div>
-            <button type="button" class="btn order-btn">اطلب الآن</button>
+
+            <div class="price">
+              65 <small>TND</small>
+            </div>
+
+            <button type="button" class="btn add-to-cart-btn">
+              أضف إلى السلة 🛒
+            </button>
+
           </div>
+
         </div>
 
       </div>
 
-      <div class="card" data-product="سماعات بلوتوث لاسلكية Pro - 45 TND">
+
+      <!-- PRODUCT 2 -->
+      <div class="card"
+           data-product="سماعات بلوتوث لاسلكية Pro"
+           data-price="45">
 
         <div class="product-image">
-          <img src="2.jpg" alt="سماعات لاسلكية" class="product-img">
+
+          <img src="2.jpg"
+               alt="سماعات لاسلكية"
+               class="product-img">
+
           <span class="product-tag">AUDIO</span>
+
         </div>
 
         <div class="product-details">
+
           <span class="product-category">WIRELESS AUDIO</span>
 
           <h3>🎧 سماعات لاسلكية Pro</h3>
@@ -127,21 +176,39 @@
           </p>
 
           <div class="product-footer">
-            <div class="price">45 <small>TND</small></div>
-            <button type="button" class="btn order-btn">اطلب الآن</button>
+
+            <div class="price">
+              45 <small>TND</small>
+            </div>
+
+            <button type="button" class="btn add-to-cart-btn">
+              أضف إلى السلة 🛒
+            </button>
+
           </div>
+
         </div>
 
       </div>
 
-      <div class="card" data-product="حقيبة ظهر تكتيكية وعملية - 55 TND">
+
+      <!-- PRODUCT 3 -->
+      <div class="card"
+           data-product="حقيبة ظهر تكتيكية وعملية"
+           data-price="55">
 
         <div class="product-image">
-          <img src="3.jpg" alt="حقيبة ظهر عملية" class="product-img">
+
+          <img src="3.jpg"
+               alt="حقيبة ظهر عملية"
+               class="product-img">
+
           <span class="product-tag">STYLE</span>
+
         </div>
 
         <div class="product-details">
+
           <span class="product-category">ACCESSORIES</span>
 
           <h3>🎒 حقيبة ظهر عملية</h3>
@@ -152,9 +219,17 @@
           </p>
 
           <div class="product-footer">
-            <div class="price">55 <small>TND</small></div>
-            <button type="button" class="btn order-btn">اطلب الآن</button>
+
+            <div class="price">
+              55 <small>TND</small>
+            </div>
+
+            <button type="button" class="btn add-to-cart-btn">
+              أضف إلى السلة 🛒
+            </button>
+
           </div>
+
         </div>
 
       </div>
@@ -163,7 +238,8 @@
 
   </section>
 
-  <!-- Advantages -->
+
+  <!-- ADVANTAGES -->
   <section class="advantages">
 
     <div class="advantage">
@@ -186,19 +262,72 @@
 
   </section>
 
-  <!-- Footer -->
+
+  <!-- FOOTER -->
   <footer class="footer">
-    <a href="#home" class="logo">NOVA<span>TECH</span></a>
+
+    <a href="#home" class="logo">
+      NOVA<span>TECH</span>
+    </a>
+
     <p>التكنولوجيا بأسلوب جديد.</p>
+
     <small>© 2026 NovaTech. جميع الحقوق محفوظة.</small>
+
   </footer>
 
-  <!-- Order Modal -->
+
+  <!-- SHOPPING CART MODAL -->
+  <div id="cart-modal" class="modal" aria-hidden="true">
+
+    <div class="modal-content cart-content">
+
+      <button type="button"
+              id="close-cart"
+              class="close"
+              aria-label="إغلاق">
+        &times;
+      </button>
+
+      <div class="modal-icon">🛒</div>
+
+      <h2>سلة مشترياتك</h2>
+
+      <p>راجع المنتجات والكميات قبل إتمام الطلب.</p>
+
+      <div id="cart-items"></div>
+
+      <div class="cart-summary">
+
+        <span>المجموع الإجمالي:</span>
+
+        <strong id="cart-total">0.00 د.ت</strong>
+
+      </div>
+
+      <button type="button"
+              class="btn submit-btn"
+              id="cart-checkout">
+        متابعة وإتمام الطلب
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ORDER / ABOUT MODAL -->
   <div id="modal" class="modal" aria-hidden="true">
 
-    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-title">
 
-      <button type="button" id="close-modal" class="close" aria-label="إغلاق النافذة">
+      <button type="button"
+              id="close-modal"
+              class="close"
+              aria-label="إغلاق">
         &times;
       </button>
 
@@ -210,36 +339,47 @@
         أدخل معلوماتك وسنتصل بك لتأكيد الطلبية.
       </p>
 
-      <form action="https://api.web3forms.com/submit" method="POST" id="contact-form">
 
-        <input type="hidden" name="access_key" value="f2d591ae-8e2f-4c82-8c9c-996e4fbfa601">
+      <!-- WEB3FORMS -->
+      <form action="https://api.web3forms.com/submit"
+            method="POST"
+            id="contact-form">
 
-        <input type="hidden" name="المنتج_المطلوب" id="selected-product" value="">
+        <input type="hidden"
+               name="access_key"
+               value="f2d591ae-8e2f-4c82-8c9c-996e4fbfa601">
 
-        <input
-          type="text"
-          name="الاسم_الكامل"
-          placeholder="الاسم واللقب"
-          autocomplete="name"
-          required
-        >
+        <input type="hidden"
+               name="المنتج_المطلوب"
+               id="selected-product">
 
-        <input
-          type="tel"
-          name="رقم_الهاتف"
-          placeholder="رقم الهاتف (مثال: 20123456)"
-          autocomplete="tel"
-          inputmode="tel"
-          required
-        >
+        <input type="hidden"
+               name="تفاصيل_الطلب"
+               id="cart-details">
 
-        <input
-          type="text"
-          name="الولاية_والعنوان"
-          placeholder="الولاية والعنوان بالتفصيل"
-          autocomplete="street-address"
-          required
-        >
+        <input type="hidden"
+               name="المبلغ_الإجمالي"
+               id="cart-total-input">
+
+
+        <input type="text"
+               name="الاسم_الكامل"
+               placeholder="الاسم واللقب"
+               autocomplete="name"
+               required>
+
+        <input type="tel"
+               name="رقم_الهاتف"
+               placeholder="رقم الهاتف (مثال: 20123456)"
+               autocomplete="tel"
+               inputmode="tel"
+               required>
+
+        <input type="text"
+               name="الولاية_والعنوان"
+               placeholder="الولاية والعنوان بالتفصيل"
+               autocomplete="street-address"
+               required>
 
         <button type="submit" class="btn submit-btn">
           تأكيد الطلب — الدفع عند الاستلام
@@ -250,6 +390,7 @@
     </div>
 
   </div>
+
 
   <script src="script.js"></script>
 
