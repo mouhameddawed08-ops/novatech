@@ -1,398 +1,203 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>NovaTech | التكنولوجيا بأسلوب جديد</title>
-
-  <meta name="description" content="اكتشف أفضل الإكسسوارات الذكية في تونس بأسعار مناسبة وتوصيل لجميع الولايات.">
-
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaTech | متجر التكنولوجيا</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <!-- HEADER -->
-  <header class="header">
-
-    <a href="#home" class="logo">
-      NOVA<span>TECH</span>
-    </a>
+<header class="header">
+    <a href="#" class="logo">★ NovaTech</a>
 
     <nav>
-      <a href="#home">الرئيسية</a>
-      <a href="#products">المنتجات</a>
-      <a href="#" id="about-link">عن المتجر</a>
+        <a href="#home">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="#about">عن المتجر</a>
     </nav>
 
-    <button type="button" class="cart-button" id="open-cart">
-      🛒 السلة
-      <span id="cart-count">0</span>
-    </button>
-
-  </header>
-
-
-  <!-- HERO -->
-  <main id="home" class="hero">
-
-    <div class="hero-content">
-
-      <span class="hero-tag">WELCOME TO NOVATECH</span>
-
-      <h1>
-        اكتشف التكنولوجيا
-        <span>بأسلوب جديد</span>
-      </h1>
-
-      <p>
-        اكتشف مجموعة من الإكسسوارات الذكية والمنتجات العصرية
-        بأسعار مناسبة مع توصيل سريع لجميع ولايات تونس.
-      </p>
-
-      <a href="#products" class="btn hero-btn">
-        اكتشف منتجاتنا
-        <span>←</span>
-      </a>
-
-      <div class="hero-info">
-
-        <div>
-          <strong>24/7</strong>
-          <small>استقبال الطلبات</small>
-        </div>
-
-        <div>
-          <strong>100%</strong>
-          <small>الدفع عند الاستلام</small>
-        </div>
-
-        <div>
-          <strong>TN</strong>
-          <small>توصيل في تونس</small>
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="hero-decoration">
-
-      <div class="tech-circle">
-        <span>✦</span>
-        <div class="circle-text">NOVA TECH</div>
-      </div>
-
-    </div>
-
-  </main>
-
-
-  <!-- PRODUCTS -->
-  <section id="products" class="products-section">
-
-    <div class="section-heading">
-
-      <span>OUR COLLECTION</span>
-
-      <h2>اكتشف منتجاتنا</h2>
-
-      <p>منتجات مختارة لتجعل حياتك أكثر ذكاءً.</p>
-
-    </div>
-
-
-    <div class="features">
-
-      <!-- PRODUCT 1 -->
-      <div class="card"
-           data-product="ساعة ذكية رياضية مقاومة للماء"
-           data-price="65">
-
-        <div class="product-image">
-
-          <img src="1.webp"
-               alt="ساعة ذكية رياضية"
-               class="product-img">
-
-          <span class="product-tag">SMART</span>
-
-        </div>
-
-        <div class="product-details">
-
-          <span class="product-category">SMART WATCH</span>
-
-          <h3>⌚ ساعة ذكية رياضية</h3>
-
-          <p>
-            شاشة عالية الدقة، مقاومة للماء،
-            وبطارية تدوم حتى 7 أيام متواصلة.
-          </p>
-
-          <div class="product-footer">
-
-            <div class="price">
-              65 <small>TND</small>
-            </div>
-
-            <button type="button" class="btn add-to-cart-btn">
-              أضف إلى السلة 🛒
-            </button>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- PRODUCT 2 -->
-      <div class="card"
-           data-product="سماعات بلوتوث لاسلكية Pro"
-           data-price="45">
-
-        <div class="product-image">
-
-          <img src="2.jpg"
-               alt="سماعات لاسلكية"
-               class="product-img">
-
-          <span class="product-tag">AUDIO</span>
-
-        </div>
-
-        <div class="product-details">
-
-          <span class="product-category">WIRELESS AUDIO</span>
-
-          <h3>🎧 سماعات لاسلكية Pro</h3>
-
-          <p>
-            صوت نقي وعزل للضوضاء مع علبة شحن سريعة،
-            مثالية للرياضة والعمل.
-          </p>
-
-          <div class="product-footer">
-
-            <div class="price">
-              45 <small>TND</small>
-            </div>
-
-            <button type="button" class="btn add-to-cart-btn">
-              أضف إلى السلة 🛒
-            </button>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- PRODUCT 3 -->
-      <div class="card"
-           data-product="حقيبة ظهر تكتيكية وعملية"
-           data-price="55">
-
-        <div class="product-image">
-
-          <img src="3.jpg"
-               alt="حقيبة ظهر عملية"
-               class="product-img">
-
-          <span class="product-tag">STYLE</span>
-
-        </div>
-
-        <div class="product-details">
-
-          <span class="product-category">ACCESSORIES</span>
-
-          <h3>🎒 حقيبة ظهر عملية</h3>
-
-          <p>
-            تصميم متين ومقاوم للماء بمساحات واسعة
-            تناسب التنقل اليومي والرياضة.
-          </p>
-
-          <div class="product-footer">
-
-            <div class="price">
-              55 <small>TND</small>
-            </div>
-
-            <button type="button" class="btn add-to-cart-btn">
-              أضف إلى السلة 🛒
-            </button>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- ADVANTAGES -->
-  <section class="advantages">
-
-    <div class="advantage">
-      <span>🚚</span>
-      <h3>توصيل سريع</h3>
-      <p>إلى جميع ولايات الجمهورية التونسية.</p>
-    </div>
-
-    <div class="advantage">
-      <span>💳</span>
-      <h3>الدفع عند الاستلام</h3>
-      <p>ادفع عند وصول طلبك إليك.</p>
-    </div>
-
-    <div class="advantage">
-      <span>📞</span>
-      <h3>تأكيد الطلب</h3>
-      <p>نتصل بك لتأكيد معلومات الطلبية.</p>
-    </div>
-
-  </section>
-
-
-  <!-- FOOTER -->
-  <footer class="footer">
-
-    <a href="#home" class="logo">
-      NOVA<span>TECH</span>
-    </a>
-
-    <p>التكنولوجيا بأسلوب جديد.</p>
-
-    <small>© 2026 NovaTech. جميع الحقوق محفوظة.</small>
-
-  </footer>
-
-
-  <!-- SHOPPING CART MODAL -->
-  <div id="cart-modal" class="modal" aria-hidden="true">
-
-    <div class="modal-content cart-content">
-
-      <button type="button"
-              id="close-cart"
-              class="close"
-              aria-label="إغلاق">
-        &times;
-      </button>
-
-      <div class="modal-icon">🛒</div>
-
-      <h2>سلة مشترياتك</h2>
-
-      <p>راجع المنتجات والكميات قبل إتمام الطلب.</p>
-
-      <div id="cart-items"></div>
-
-      <div class="cart-summary">
-
-        <span>المجموع الإجمالي:</span>
-
-        <strong id="cart-total">0.00 د.ت</strong>
-
-      </div>
-
-      <button type="button"
-              class="btn submit-btn"
-              id="cart-checkout">
-        متابعة وإتمام الطلب
-      </button>
-
-    </div>
-
-  </div>
-
-
-  <!-- ORDER / ABOUT MODAL -->
-  <div id="modal" class="modal" aria-hidden="true">
-
-    <div class="modal-content"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="modal-title">
-
-      <button type="button"
-              id="close-modal"
-              class="close"
-              aria-label="إغلاق">
-        &times;
-      </button>
-
-      <div class="modal-icon">🛒</div>
-
-      <h2 id="modal-title">إتمام الطلب</h2>
-
-      <p id="modal-desc">
-        أدخل معلوماتك وسنتصل بك لتأكيد الطلبية.
-      </p>
-
-
-      <!-- WEB3FORMS -->
-      <form action="https://api.web3forms.com/submit"
-            method="POST"
-            id="contact-form">
-
-        <input type="hidden"
-               name="access_key"
-               value="f2d591ae-8e2f-4c82-8c9c-996e4fbfa601">
-
-        <input type="hidden"
-               name="المنتج_المطلوب"
-               id="selected-product">
-
-        <input type="hidden"
-               name="تفاصيل_الطلب"
-               id="cart-details">
-
-        <input type="hidden"
-               name="المبلغ_الإجمالي"
-               id="cart-total-input">
-
-
-        <input type="text"
-               name="الاسم_الكامل"
-               placeholder="الاسم واللقب"
-               autocomplete="name"
-               required>
-
-        <input type="tel"
-               name="رقم_الهاتف"
-               placeholder="رقم الهاتف (مثال: 20123456)"
-               autocomplete="tel"
-               inputmode="tel"
-               required>
-
-        <input type="text"
-               name="الولاية_والعنوان"
-               placeholder="الولاية والعنوان بالتفصيل"
-               autocomplete="street-address"
-               required>
-
-        <button type="submit" class="btn submit-btn">
-          تأكيد الطلب — الدفع عند الاستلام
+    <div class="header-actions">
+        <button id="admin-open" class="admin-button">إدارة المنتجات</button>
+        <button id="cart-open" class="cart-button">
+            🛒 السلة <span id="cart-count">0</span>
         </button>
-
-      </form>
-
     </div>
+</header>
 
-  </div>
+<main>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="eyebrow">مرحباً بك في NovaTech</span>
+            <h1>اكتشف التكنولوجيا<br>بأسلوب جديد</h1>
+            <p>منتجات تقنية وإكسسوارات مختارة لتجعل حياتك أسهل.</p>
+            <a href="#products" class="main-button">اكتشف منتجاتنا</a>
 
+            <div class="hero-features">
+                <div><strong>24/7</strong><span>استقبال الطلبات</span></div>
+                <div><strong>100%</strong><span>الدفع عند الاستلام</span></div>
+                <div><strong>TN</strong><span>توصيل في تونس</span></div>
+            </div>
+        </div>
+    </section>
 
-  <script src="script.js"></script>
+    <section class="products-section" id="products">
+        <div class="section-heading">
+            <span class="eyebrow">تسوق الآن</span>
+            <h2>اكتشف منتجاتنا</h2>
+            <p>ابحث عن المنتج الذي يناسب احتياجاتك.</p>
+        </div>
 
+        <div class="product-tools">
+            <input
+                type="search"
+                id="product-search"
+                placeholder="ابحث عن منتج بالاسم أو الوصف..."
+            >
+
+            <div class="category-filters">
+                <button class="category-btn active" data-category="all">الكل</button>
+                <button class="category-btn" data-category="watch">الساعات</button>
+                <button class="category-btn" data-category="audio">السماعات</button>
+                <button class="category-btn" data-category="accessories">الإكسسوارات</button>
+            </div>
+        </div>
+
+        <div id="products-grid" class="products-grid"></div>
+        <p id="no-products" class="no-products" hidden>لا توجد منتجات مطابقة لبحثك.</p>
+    </section>
+
+    <section class="advantages" id="about">
+        <div class="section-heading">
+            <span class="eyebrow">لماذا NovaTech؟</span>
+            <h2>تجربة تسوق سهلة وآمنة</h2>
+        </div>
+
+        <div class="advantages-grid">
+            <article class="advantage-card">
+                <span>🚚</span>
+                <h3>توصيل سريع</h3>
+                <p>نسعى لإيصال طلبك في أسرع وقت ممكن.</p>
+            </article>
+
+            <article class="advantage-card">
+                <span>💵</span>
+                <h3>الدفع عند الاستلام</h3>
+                <p>ادفع عند وصول المنتج إليك.</p>
+            </article>
+
+            <article class="advantage-card">
+                <span>📞</span>
+                <h3>تأكيد الطلب</h3>
+                <p>نتواصل معك لتأكيد تفاصيل طلبك.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <a href="#home" class="logo">★ NovaTech</a>
+    <p>© 2026 NovaTech - جميع الحقوق محفوظة</p>
+    <p>متجرك للتكنولوجيا والإكسسوارات</p>
+</footer>
+
+<!-- نافذة سلة المشتريات -->
+<div class="modal" id="cart-modal">
+    <div class="modal-content">
+        <button class="close-button" data-close="cart-modal">×</button>
+        <h2>سلة المشتريات</h2>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-total">
+            المجموع: <strong id="cart-total">0</strong> د.ت
+        </div>
+
+        <button id="cart-checkout" class="main-button full-button">
+            متابعة وإتمام الطلب
+        </button>
+    </div>
+</div>
+
+<!-- نافذة إدارة المنتجات -->
+<div class="modal" id="admin-modal">
+    <div class="modal-content admin-content">
+        <button class="close-button" data-close="admin-modal">×</button>
+        <h2>إدارة المنتجات</h2>
+        <p class="admin-note">أضف المنتجات أو عدّلها أو احذفها.</p>
+
+        <form id="product-form">
+            <input type="hidden" id="edit-product-id">
+
+            <label for="product-name">اسم المنتج</label>
+            <input id="product-name" type="text" required placeholder="مثال: ساعة ذكية">
+
+            <label for="product-price">السعر بالدينار التونسي</label>
+            <input id="product-price" type="number" min="0.1" step="0.1" required>
+
+            <label for="product-category">التصنيف</label>
+            <select id="product-category" required>
+                <option value="watch">الساعات</option>
+                <option value="audio">السماعات</option>
+                <option value="accessories">الإكسسوارات</option>
+            </select>
+
+            <label for="product-image">مسار الصورة أو رابطها</label>
+            <input id="product-image" type="text" required placeholder="مثال: 4.jpg">
+
+            <label for="product-description">وصف المنتج</label>
+            <textarea id="product-description" rows="3" placeholder="اكتب وصفاً مختصراً للمنتج"></textarea>
+
+            <button type="submit" id="save-product" class="main-button full-button">
+                إضافة المنتج
+            </button>
+
+            <button type="button" id="cancel-edit" class="secondary-button full-button" hidden>
+                إلغاء التعديل
+            </button>
+        </form>
+
+        <div class="admin-list">
+            <h3>المنتجات الحالية</h3>
+            <div id="admin-products-list"></div>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة إتمام الطلب -->
+<div class="modal" id="order-modal">
+    <div class="modal-content">
+        <button class="close-button" data-close="order-modal">×</button>
+        <h2>تأكيد الطلب</h2>
+        <p>يرجى إدخال بياناتك لإتمام الطلب.</p>
+
+        <form id="order-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="f2d591ae-8e2f-4c82-8c9c-996e4fbfa601">
+            <input type="hidden" name="subject" value="طلب جديد من متجر NovaTech">
+            <input type="hidden" name="from_name" value="NovaTech">
+            <input type="hidden" name="selected-product" id="selected-product">
+            <input type="hidden" name="cart-details" id="cart-details">
+            <input type="hidden" name="cart-total" id="cart-total-input">
+
+            <label for="customer-name">الاسم الكامل</label>
+            <input type="text" id="customer-name" name="name" required>
+
+            <label for="customer-phone">رقم الهاتف</label>
+            <input type="tel" id="customer-phone" name="phone" required>
+
+            <label for="customer-region">الولاية</label>
+            <input type="text" id="customer-region" name="region" required>
+
+            <label for="customer-address">العنوان بالتفصيل</label>
+            <textarea id="customer-address" name="address" rows="3" required></textarea>
+
+            <button type="submit" class="main-button full-button">
+                إرسال الطلب
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

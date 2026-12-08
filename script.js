@@ -1,544 +1,511 @@
 // =====================================
-// NOVATECH - SHOPPING CART SYSTEM
+// NOVATECH - إدارة المتجر والمنتجات
 // =====================================
 
-// ELEMENTS
-const modal = document.getElementById('modal');
-const modalTitle = document.getElementById('modal-title');
-const modalDesc = document.getElementById('modal-desc');
-
-const contactForm = document.getElementById('contact-form');
-const productInput = document.getElementById('selected-product');
-const cartDetailsInput = document.getElementById('cart-details');
-const cartTotalInput = document.getElementById('cart-total-input');
-
-const closeBtn = document.getElementById('close-modal');
-const aboutLink = document.getElementById('about-link');
-
-const cartModal = document.getElementById('cart-modal');
-const openCartBtn = document.getElementById('open-cart');
-const closeCartBtn = document.getElementById('close-cart');
-
-const cartItemsContainer = document.getElementById('cart-items');
-const cartCount = document.getElementById('cart-count');
-const cartTotal = document.getElementById('cart-total');
-const checkoutBtn = document.getElementById('cart-checkout');
-
-
-// =====================================
-// CART STORAGE
-// =====================================
-
-const STORAGE_KEY = 'novatech-shopping-cart';
-
-function loadCart() {
-  try {
-    const savedCart = JSON.parse(
-      localStorage.getItem(STORAGE_KEY)
-    );
-
-    if (!Array.isArray(savedCart)) {
-      return [];
+const defaultProducts = [
+    {
+        id: "watch-1",
+        name: "ساعة ذكية رياضية",
+        price: 65,
+        category: "watch",
+        image: "1.webp",
+        description: "ساعة ذكية لمتابعة النشاط اليومي."
+    },
+    {
+        id: "audio-1",
+        name: "سماعات لاسلكية Pro",
+        price: 45,
+        category: "audio",
+        image: "2.jpg",
+        description: "سماعات لاسلكية بجودة صوت ممتازة."
+    },
+    {
+        id: "bag-1",
+        name: "حقيبة ظهر عملية",
+        price: 55,
+        category: "accessories",
+        image: "3.jpg",
+        description: "حقيبة عملية للاستخدام اليومي."
     }
+];
 
-    return savedCart.filter(item =>
-      typeof item.name === 'string' &&
-      Number.isFinite(item.price) &&
-      item.price > 0 &&
-      Number.isInteger(item.quantity) &&
-      item.quantity > 0
-    );
-
-  } catch (error) {
-    return [];
-  }
+function readStorage(key, fallback) {
+    try {
+        const saved = localStorage.getItem(key);
+        return saved ? JSON.parse(saved) : fallback;
+    } catch (error) {
+        return fallback;
+    }
 }
 
-let cart = loadCart();
+let products = readStorage("novatech-products", defaultProducts);
+let cart = readStorage("novatech-shopping-cart", []);
+
+if (!Array.isArray(products)) products = defaultProducts;
+if (!Array.isArray(cart)) cart = [];
+
+function saveProducts() {
+    localStorage.setItem("novatech-products", JSON.stringify(products));
+}
 
 function saveCart() {
-  try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(cart)
-    );
-  } catch (error) {
-    console.warn('تعذر حفظ السلة في هذا المتصفح.');
-  }
+    localStorage.setItem("novatech-shopping-cart", JSON.stringify(cart));
 }
 
+// =====================================
+// عناصر الصفحة
+// =====================================
+
+const productsGrid = document.getElementById("products-grid");
+const productSearch = document.getElementById("product-search");
+const categoryButtons = document.querySelectorAll(".category-btn");
+const noProducts = document.getElementById("no-products");
+
+const cartModal = document.getElementById("cart-modal");
+const adminModal = document.getElementById("admin-modal");
+const orderModal = document.getElementById("order-modal");
+
+let currentCategory = "all";
 
 // =====================================
-// PRICE FORMAT
+// أدوات مساعدة
 // =====================================
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
 
 function formatPrice(price) {
-  return `${price.toFixed(2)} د.ت`;
+    return Number(price).toFixed(2);
 }
 
-function getTotalQuantity() {
-  return cart.reduce(
-    (sum, item) => sum + item.quantity,
-    0
-  );
+function getCategoryName(category) {
+    const names = {
+        watch: "الساعات",
+        audio: "السماعات",
+        accessories: "الإكسسوارات"
+    };
+
+    return names[category] || "منتجات أخرى";
 }
 
-function getTotalPrice() {
-  return cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
+// =====================================
+// عرض المنتجات والبحث والتصنيفات
+// =====================================
+
+function renderProducts() {
+    const searchText = productSearch.value.trim().toLowerCase();
+
+    const filteredProducts = products.filter(product => {
+        const matchesSearch =
+            product.name.toLowerCase().includes(searchText) ||
+            (product.description || "").toLowerCase().includes(searchText);
+
+        const matchesCategory =
+            currentCategory === "all" ||
+            product.category === currentCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    productsGrid.innerHTML = filteredProducts.map(product => `
+        <article class="product-card">
+            <img
+                src="${escapeHTML(product.image)}"
+                alt="${escapeHTML(product.name)}"
+                onerror="this.style.display='none'"
+            >
+
+            <div class="product-info">
+                <h3>${escapeHTML(product.name)}</h3>
+                <p>${escapeHTML(product.description)}</p>
+
+                <span class="product-price">
+                    ${formatPrice(product.price)} د.ت
+                </span>
+
+                <button
+                    class="main-button add-to-cart-btn"
+                    data-id="${escapeHTML(product.id)}"
+                >
+                    أضف إلى السلة
+                </button>
+            </div>
+        </article>
+    `).join("");
+
+    noProducts.hidden = filteredProducts.length !== 0;
 }
 
+productSearch.addEventListener("input", renderProducts);
+
+categoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        categoryButtons.forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+        currentCategory = button.dataset.category;
+
+        renderProducts();
+    });
+});
 
 // =====================================
-// UPDATE CART
+// السلة
 // =====================================
 
-function updateCart() {
-
-  cartItemsContainer.innerHTML = '';
-
-  cartCount.textContent = getTotalQuantity();
-
-  cartTotal.textContent = formatPrice(
-    getTotalPrice()
-  );
-
-  if (cart.length === 0) {
-
-    const emptyMessage = document.createElement('div');
-
-    emptyMessage.className = 'cart-empty';
-
-    emptyMessage.textContent =
-      'سلة المشتريات فارغة حالياً.';
-
-    cartItemsContainer.appendChild(emptyMessage);
-
-    return;
-  }
-
-
-  cart.forEach((item, index) => {
-
-    const row = document.createElement('div');
-
-    row.className = 'cart-item';
-
-
-    // PRODUCT INFORMATION
-    const info = document.createElement('div');
-
-    info.className = 'cart-item-info';
-
-    const name = document.createElement('strong');
-
-    name.textContent = item.name;
-
-    const details = document.createElement('small');
-
-    details.textContent =
-      `${formatPrice(item.price)} × ${item.quantity} = ${formatPrice(item.price * item.quantity)}`;
-
-    info.append(name, details);
-
-
-    // QUANTITY CONTROLS
-    const controls = document.createElement('div');
-
-    controls.className = 'cart-controls';
-
-
-    const decreaseBtn = document.createElement('button');
-
-    decreaseBtn.type = 'button';
-
-    decreaseBtn.textContent = '−';
-
-    decreaseBtn.setAttribute(
-      'aria-label',
-      'تقليل الكمية'
-    );
-
-    decreaseBtn.dataset.action = 'decrease';
-
-    decreaseBtn.dataset.index = index;
-
-
-    const quantity = document.createElement('span');
-
-    quantity.textContent = item.quantity;
-
-
-    const increaseBtn = document.createElement('button');
-
-    increaseBtn.type = 'button';
-
-    increaseBtn.textContent = '+';
-
-    increaseBtn.setAttribute(
-      'aria-label',
-      'زيادة الكمية'
-    );
-
-    increaseBtn.dataset.action = 'increase';
-
-    increaseBtn.dataset.index = index;
-
-
-    const removeBtn = document.createElement('button');
-
-    removeBtn.type = 'button';
-
-    removeBtn.textContent = '✕';
-
-    removeBtn.className = 'remove-item';
-
-    removeBtn.setAttribute(
-      'aria-label',
-      'حذف المنتج'
-    );
-
-    removeBtn.dataset.action = 'remove';
-
-    removeBtn.dataset.index = index;
-
-
-    controls.append(
-      decreaseBtn,
-      quantity,
-      increaseBtn,
-      removeBtn
-    );
-
-    row.append(info, controls);
-
-    cartItemsContainer.appendChild(row);
-
-  });
-
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById("cart-count").textContent = count;
 }
 
+function addToCart(productId) {
+    const product = products.find(item => item.id === productId);
 
-// =====================================
-// ADD PRODUCTS TO CART
-// =====================================
+    if (!product) return;
 
-document.querySelectorAll('.add-to-cart-btn').forEach(button => {
-
-  button.addEventListener('click', () => {
-
-    const card = button.closest('.card');
-
-    if (!card) return;
-
-    const name = card.dataset.product;
-
-    const price = Number(card.dataset.price);
-
-
-    if (
-      !name ||
-      !Number.isFinite(price) ||
-      price <= 0
-    ) {
-
-      alert('تعذر إضافة هذا المنتج. تحقق من بيانات المنتج.');
-
-      return;
-    }
-
-
-    const existingItem = cart.find(
-      item => item.name === name
-    );
-
+    const existingItem = cart.find(item => item.id === productId);
 
     if (existingItem) {
-
-      existingItem.quantity++;
-
+        existingItem.quantity++;
     } else {
-
-      cart.push({
-        name: name,
-        price: price,
-        quantity: 1
-      });
-
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: Number(product.price),
+            quantity: 1
+        });
     }
-
 
     saveCart();
+    renderCart();
+    updateCartCount();
+}
 
-    updateCart();
+function renderCart() {
+    const cartItems = document.getElementById("cart-items");
 
+    // حذف العناصر التي لم تعد موجودة في المنتجات
+    cart = cart.filter(item => products.some(product => product.id === item.id));
 
-    // BUTTON FEEDBACK
-    const originalText = button.textContent;
+    cartItems.innerHTML = "";
 
-    button.textContent = '✓ تمت الإضافة';
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="empty-cart">السلة فارغة حالياً.</p>';
+    } else {
+        cart.forEach(item => {
+            const row = document.createElement("div");
+            row.className = "cart-item";
 
-    button.disabled = true;
+            row.innerHTML = `
+                <div class="cart-item-info">
+                    <strong>${escapeHTML(item.name)}</strong><br>
+                    <small>${formatPrice(item.price)} د.ت</small>
+                </div>
 
-    setTimeout(() => {
+                <div class="quantity-controls">
+                    <button data-action="increase" data-id="${escapeHTML(item.id)}">+</button>
+                    <span>${item.quantity}</span>
+                    <button data-action="decrease" data-id="${escapeHTML(item.id)}">−</button>
+                </div>
 
-      button.textContent = originalText;
+                <button class="remove-item" data-action="remove" data-id="${escapeHTML(item.id)}">
+                    حذف
+                </button>
+            `;
 
-      button.disabled = false;
-
-    }, 1000);
-
-  });
-
-});
-
-
-// =====================================
-// CHANGE QUANTITY AND REMOVE PRODUCTS
-// =====================================
-
-cartItemsContainer.addEventListener('click', event => {
-
-  const button = event.target.closest(
-    'button[data-action]'
-  );
-
-  if (!button) return;
-
-
-  const index = Number(button.dataset.index);
-
-  const action = button.dataset.action;
-
-
-  if (
-    !Number.isInteger(index) ||
-    !cart[index]
-  ) {
-    return;
-  }
-
-
-  if (action === 'increase') {
-
-    cart[index].quantity++;
-
-  }
-
-
-  if (action === 'decrease') {
-
-    cart[index].quantity--;
-
-    if (cart[index].quantity <= 0) {
-
-      cart.splice(index, 1);
-
+            cartItems.appendChild(row);
+        });
     }
 
-  }
-
-
-  if (action === 'remove') {
-
-    cart.splice(index, 1);
-
-  }
-
-
-  saveCart();
-
-  updateCart();
-
-});
-
-
-// =====================================
-// OPEN AND CLOSE CART
-// =====================================
-
-function openCart() {
-
-  updateCart();
-
-  cartModal.style.display = 'flex';
-
-  cartModal.setAttribute(
-    'aria-hidden',
-    'false'
-  );
-
-}
-
-function closeCart() {
-
-  cartModal.style.display = 'none';
-
-  cartModal.setAttribute(
-    'aria-hidden',
-    'true'
-  );
-
-}
-
-openCartBtn.addEventListener('click', openCart);
-
-closeCartBtn.addEventListener('click', closeCart);
-
-
-// =====================================
-// CHECKOUT
-// =====================================
-
-checkoutBtn.addEventListener('click', () => {
-
-  if (cart.length === 0) {
-
-    alert('أضف منتجاً واحداً على الأقل قبل إتمام الطلب.');
-
-    return;
-  }
-
-
-  const totalPrice = getTotalPrice();
-
-
-  const orderSummary = cart.map(item => {
-
-    return (
-      `${item.name} | الكمية: ${item.quantity} | سعر الوحدة: ${formatPrice(item.price)} | المجموع: ${formatPrice(item.price * item.quantity)}`
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
     );
 
-  }).join('\n');
+    document.getElementById("cart-total").textContent = formatPrice(total);
 
-
-  const fullOrder =
-    orderSummary +
-    '\n\nالمجموع الإجمالي: ' +
-    formatPrice(totalPrice);
-
-
-  // SEND ORDER DETAILS TO WEB3FORMS
-  productInput.value = orderSummary;
-
-  cartDetailsInput.value = fullOrder;
-
-  cartTotalInput.value = formatPrice(totalPrice);
-
-
-  // OPEN CUSTOMER INFORMATION FORM
-  modalTitle.textContent = 'إتمام طلبك 🛒';
-
-  modalDesc.textContent =
-    `عدد القطع: ${getTotalQuantity()} — المجموع: ${formatPrice(totalPrice)}`;
-
-
-  contactForm.style.display = 'block';
-
-  closeCart();
-
-  modal.style.display = 'flex';
-
-  modal.setAttribute(
-    'aria-hidden',
-    'false'
-  );
-
-});
-
-
-// =====================================
-// ABOUT STORE
-// =====================================
-
-aboutLink.addEventListener('click', event => {
-
-  event.preventDefault();
-
-
-  modalTitle.textContent = 'عن متجر NovaTech';
-
-  modalDesc.textContent =
-    'نوفر لك أفضل الإكسسوارات والمنتجات المختارة بعناية، بأسعار مناسبة مع خدمة التوصيل إلى كافة ولايات الجمهورية التونسية والدفع عند الاستلام.';
-
-
-  contactForm.style.display = 'none';
-
-  modal.style.display = 'flex';
-
-  modal.setAttribute(
-    'aria-hidden',
-    'false'
-  );
-
-});
-
-
-// =====================================
-// CLOSE ORDER MODAL
-// =====================================
-
-function closeModal() {
-
-  modal.style.display = 'none';
-
-  modal.setAttribute(
-    'aria-hidden',
-    'true'
-  );
-
+    saveCart();
+    updateCartCount();
 }
 
-closeBtn.addEventListener('click', closeModal);
+productsGrid.addEventListener("click", event => {
+    const button = event.target.closest(".add-to-cart-btn");
 
+    if (!button) return;
 
-// =====================================
-// CLOSE WHEN CLICKING OUTSIDE
-// =====================================
-
-modal.addEventListener('click', event => {
-
-  if (event.target === modal) {
-
-    closeModal();
-
-  }
-
+    addToCart(button.dataset.id);
 });
 
+document.getElementById("cart-items").addEventListener("click", event => {
+    const button = event.target.closest("[data-action]");
 
-cartModal.addEventListener('click', event => {
+    if (!button) return;
 
-  if (event.target === cartModal) {
+    const item = cart.find(item => item.id === button.dataset.id);
 
-    closeCart();
+    if (!item) return;
 
-  }
+    const action = button.dataset.action;
 
+    if (action === "increase") {
+        item.quantity++;
+    }
+
+    if (action === "decrease") {
+        item.quantity--;
+
+        if (item.quantity <= 0) {
+            cart = cart.filter(cartItem => cartItem.id !== item.id);
+        }
+    }
+
+    if (action === "remove") {
+        cart = cart.filter(cartItem => cartItem.id !== item.id);
+    }
+
+    renderCart();
 });
 
-
 // =====================================
-// ESCAPE KEY
+// فتح وإغلاق النوافذ
 // =====================================
 
-document.addEventListener('keydown', event => {
+function openModal(modal) {
+    modal.classList.add("show");
+}
 
-  if (event.key === 'Escape') {
+function closeModal(modal) {
+    modal.classList.remove("show");
+}
 
-    closeModal();
-
-    closeCart();
-
-  }
-
+document.getElementById("cart-open").addEventListener("click", () => {
+    renderCart();
+    openModal(cartModal);
 });
 
+document.getElementById("admin-open").addEventListener("click", () => {
+    renderAdminProducts();
+    openModal(adminModal);
+});
+
+document.querySelectorAll("[data-close]").forEach(button => {
+    button.addEventListener("click", () => {
+        const modal = document.getElementById(button.dataset.close);
+        closeModal(modal);
+    });
+});
+
+[cartModal, adminModal, orderModal].forEach(modal => {
+    modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal(modal);
+    });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        [cartModal, adminModal, orderModal].forEach(closeModal);
+    }
+});
 
 // =====================================
-// INITIALIZE STORE
+// إتمام الطلب
 // =====================================
 
-updateCart();
+document.getElementById("cart-checkout").addEventListener("click", () => {
+    if (cart.length === 0) {
+        alert("السلة فارغة. أضف منتجاً أولاً.");
+        return;
+    }
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    const details = cart.map(item =>
+        `${item.name} - الكمية: ${item.quantity} - السعر: ${formatPrice(item.price)} د.ت`
+    ).join("\n");
+
+    document.getElementById("selected-product").value =
+        cart.map(item => item.name).join(", ");
+
+    document.getElementById("cart-details").value = details;
+
+    document.getElementById("cart-total-input").value =
+        `${formatPrice(total)} د.ت`;
+
+    closeModal(cartModal);
+    openModal(orderModal);
+});
+
+// =====================================
+// إدارة المنتجات
+// =====================================
+
+const productForm = document.getElementById("product-form");
+const editProductId = document.getElementById("edit-product-id");
+const productName = document.getElementById("product-name");
+const productPrice = document.getElementById("product-price");
+const productCategory = document.getElementById("product-category");
+const productImage = document.getElementById("product-image");
+const productDescription = document.getElementById("product-description");
+
+function resetProductForm() {
+    productForm.reset();
+    editProductId.value = "";
+
+    document.getElementById("save-product").textContent = "إضافة المنتج";
+    document.getElementById("cancel-edit").hidden = true;
+}
+
+document.getElementById("cancel-edit").addEventListener("click", resetProductForm);
+
+productForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = productName.value.trim();
+    const price = Number(productPrice.value);
+    const category = productCategory.value;
+    const image = productImage.value.trim();
+    const description = productDescription.value.trim();
+
+    if (!name || !image || !Number.isFinite(price) || price <= 0) {
+        alert("يرجى إدخال بيانات صحيحة للمنتج.");
+        return;
+    }
+
+    const id = editProductId.value;
+
+    if (id) {
+        const product = products.find(item => item.id === id);
+
+        if (!product) return;
+
+        product.name = name;
+        product.price = price;
+        product.category = category;
+        product.image = image;
+        product.description = description;
+
+        // تحديث بيانات المنتج داخل السلة أيضاً
+        cart.forEach(item => {
+            if (item.id === id) {
+                item.name = name;
+                item.price = price;
+            }
+        });
+
+        alert("تم تعديل المنتج بنجاح.");
+    } else {
+        products.push({
+            id: "product-" + Date.now() + "-" + Math.random().toString(16).slice(2),
+            name,
+            price,
+            category,
+            image,
+            description
+        });
+
+        alert("تمت إضافة المنتج بنجاح.");
+    }
+
+    saveProducts();
+    saveCart();
+    resetProductForm();
+    renderProducts();
+    renderAdminProducts();
+    renderCart();
+});
+
+function renderAdminProducts() {
+    const list = document.getElementById("admin-products-list");
+
+    if (products.length === 0) {
+        list.innerHTML = '<p class="empty-cart">لا توجد منتجات حالياً.</p>';
+        return;
+    }
+
+    list.innerHTML = products.map(product => `
+        <div class="admin-product-row">
+            <img src="${escapeHTML(product.image)}" alt=""
+                 onerror="this.style.display='none'">
+
+            <div class="admin-product-info">
+                <strong>${escapeHTML(product.name)}</strong><br>
+                <small>
+                    ${formatPrice(product.price)} د.ت -
+                    ${getCategoryName(product.category)}
+                </small>
+            </div>
+
+            <div class="admin-actions">
+                <button class="edit-button" data-edit="${escapeHTML(product.id)}">
+                    تعديل
+                </button>
+
+                <button class="delete-button" data-delete="${escapeHTML(product.id)}">
+                    حذف
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+document.getElementById("admin-products-list").addEventListener("click", event => {
+    const editButton = event.target.closest("[data-edit]");
+    const deleteButton = event.target.closest("[data-delete]");
+
+    if (editButton) {
+        const product = products.find(item => item.id === editButton.dataset.edit);
+
+        if (!product) return;
+
+        editProductId.value = product.id;
+        productName.value = product.name;
+        productPrice.value = product.price;
+        productCategory.value = product.category;
+        productImage.value = product.image;
+        productDescription.value = product.description || "";
+
+        document.getElementById("save-product").textContent = "حفظ التعديلات";
+        document.getElementById("cancel-edit").hidden = false;
+
+        productForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    if (deleteButton) {
+        const id = deleteButton.dataset.delete;
+        const product = products.find(item => item.id === id);
+
+        if (!product) return;
+
+        const confirmed = confirm(`هل تريد حذف المنتج "${product.name}"؟`);
+
+        if (!confirmed) return;
+
+        products = products.filter(item => item.id !== id);
+        cart = cart.filter(item => item.id !== id);
+
+        saveProducts();
+        saveCart();
+        resetProductForm();
+        renderProducts();
+        renderAdminProducts();
+        renderCart();
+    }
+});
+
+// =====================================
+// تشغيل المتجر عند فتح الصفحة
+// =====================================
+
+renderProducts();
+renderCart();
+renderAdminProducts();
