@@ -348,6 +348,7 @@ document.getElementById("admin-open").addEventListener("click", async () => {
     openModal(adminModal);
 });
 
+
 document.querySelectorAll("[data-close]").forEach(button => {
     button.addEventListener("click", () => {
         const modal = document.getElementById(button.dataset.close);
